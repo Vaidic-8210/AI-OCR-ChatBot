@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI OCR ChatBot</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" class="brand-logo" />
+        <span class="brand-name">OCR<span class="brand-accent">Chat</span></span>
+      </div>
+      <button class="icon-btn" id="closeSidebarBtn" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn">
+      <span class="plus">+</span> New chat
+    </button>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="searchChats" placeholder="Search chats" autocomplete="off" />
+    </div>
+
+    <div class="chat-history-label">Chats</div>
+    <ul class="chat-history" id="chatHistoryList">
+      <!-- chat history items injected by ui.js -->
+    </ul>
+
+    <div class="sidebar-bottom">
+      <div class="theme-toggle">
+        <span>Theme</span>
+        <button class="theme-btn" id="themeToggleBtn" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+      <div class="model-badge">
+        <span class="dot"></span> qwen2.5:3b · Ollama
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="openSidebarBtn" aria-label="Open sidebar">☰</button>
+      <h1 class="chat-title" id="chatTitle">New chat</h1>
+      <div class="topbar-spacer"></div>
+    </header>
+
+    <!-- Chat message stream -->
+    <section class="chat-window" id="chatWindow">
+      <div class="empty-state" id="emptyState">
+        <img src="assets/logo.svg" alt="" class="empty-logo" />
+        <h2>How can I help you today?</h2>
+        <p>Ask a question, or upload an image below and I'll read the text out of it before we chat about it.</p>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+
+    <!-- OCR preview strip (thumbnails + extracted text) -->
+    <section class="ocr-panel" id="ocrPanel" hidden>
+      <div class="ocr-panel-header">
+        <span class="ocr-panel-title">🧾 Extracted from images</span>
+        <button class="text-btn" id="clearOcrBtn">Clear</button>
+      </div>
+      <div class="ocr-thumbs" id="ocrThumbs"></div>
+      <div class="ocr-text-box" id="ocrTextBox"></div>
+    </section>
+
+    <!-- Composer -->
+    <footer class="composer">
+      <div class="composer-inner">
+        <button class="icon-btn upload-btn" id="uploadBtn" aria-label="Upload image" title="Upload image">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        </button>
+        <input type="file" id="imageInput" accept="image/png, image/jpeg, image/jpg, image/webp" multiple hidden />
+
+        <textarea id="userInput" class="user-input" placeholder="Message OCRChat..." rows="1"></textarea>
+
+        <button class="send-btn" id="sendBtn" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+      <p class="disclaimer">Responses are generated locally by Ollama (qwen2.5:3b) and may be inaccurate.</p>
+    </footer>
+  </main>
+</div>
+
+<!-- Full-size image preview modal -->
+<div class="modal" id="imageModal" hidden>
+  <button class="modal-close" id="modalCloseBtn" aria-label="Close preview">✕</button>
+  <img src="" alt="Full size preview" id="modalImage" />
+</div>
+
+<!-- Toast notifications -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

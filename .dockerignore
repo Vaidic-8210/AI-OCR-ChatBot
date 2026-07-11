@@ -1,0 +1,14 @@
+node_modules
+backend/node_modules
+npm-debug.log*
+
+.env
+.git
+.gitignore
+
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+*.md
+.vscode
+.DS_Store
